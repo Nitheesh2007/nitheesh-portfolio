@@ -7,7 +7,7 @@ export default function ToastContainer() {
   const { toasts, removeToast } = usePortfolio();
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 z-[95] flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2rem)]">
+    <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 z-[95] flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2rem)]">
       <AnimatePresence>
         {toasts.map((toast) => {
           const Icon =

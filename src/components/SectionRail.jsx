@@ -73,7 +73,7 @@ export default function SectionRail() {
       </div>
 
       {/* Floating Developer Power Dock */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 px-2.5 py-2 rounded-2xl bg-surface/85 backdrop-blur-xl border border-textMain/10 shadow-xl no-print">
+      <div className="fixed bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-2xl bg-surface/90 backdrop-blur-xl border border-textMain/10 shadow-xl max-w-[calc(100vw-2rem)] no-print">
         <button
           onClick={() => setCommandPaletteOpen(true)}
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium text-textMuted hover:text-textMain hover:bg-surfaceLight transition-colors"

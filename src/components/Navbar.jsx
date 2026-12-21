@@ -78,7 +78,7 @@ export default function Navbar() {
             : 'py-5 bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
           <button
             type="button"
             className="text-xl font-bold tracking-wide cursor-pointer hover:text-primary transition-colors text-left"

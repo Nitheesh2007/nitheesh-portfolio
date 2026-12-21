@@ -31,8 +31,12 @@
     --color-text-dark: 100 116 139;
   }
 
+  html {
+    overflow-x: clip;
+  }
+
   body {
-    @apply bg-background text-textMain antialiased overflow-x-hidden transition-colors duration-300;
+    @apply bg-background text-textMain antialiased overflow-x-clip max-w-full transition-colors duration-300;
     cursor: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" height="32" width="32"><text y="24" font-size="24">✨</text></svg>') 16 16, auto;
   }
 

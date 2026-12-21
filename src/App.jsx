@@ -122,7 +122,7 @@ function PortfolioShell() {
   };
 
   return (
-    <div className="relative bg-background min-h-screen text-textMain selection:bg-primary/30 font-sans">
+    <div className="relative bg-background min-h-screen w-full overflow-x-clip text-textMain selection:bg-primary/30 font-sans">
       {/* Scroll Progress Bar */}
       <div
         className="fixed top-0 left-0 h-1 bg-primary z-50 transition-all duration-75 ease-out no-print"
@@ -168,7 +168,7 @@ function PortfolioShell() {
             whileTap={{ scale: 0.9 }}
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="fixed bottom-20 md:bottom-8 right-6 md:right-8 z-50 p-3 lg:p-3.5 bg-gradient-to-tr from-primary via-accent to-secondary text-[#ffffff] rounded-full shadow-lg border border-white/20 flex items-center justify-center group overflow-hidden no-print"
+            className="fixed bottom-20 right-4 md:bottom-8 md:right-8 z-50 p-3 lg:p-3.5 bg-gradient-to-tr from-primary via-accent to-secondary text-[#ffffff] rounded-full shadow-lg border border-white/20 flex items-center justify-center group overflow-hidden no-print"
           >
             <div className="absolute inset-0 bg-white/20 translate-y-[-100%] group-hover:translate-y-[100%] transition-transform duration-700 ease-in-out" />
             <motion.div

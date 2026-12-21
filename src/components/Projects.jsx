@@ -33,7 +33,7 @@ export default function Projects() {
   }, [searchQuery, selectedTech]);
 
   return (
-    <section id="projects" className="py-24 relative px-6 bg-surface/30">
+    <section id="projects" className="py-16 md:py-24 relative px-4 sm:px-6 bg-surface/30 overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

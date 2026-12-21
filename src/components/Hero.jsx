@@ -85,10 +85,10 @@ export default function Hero() {
   }, [customCursor]);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-24 pb-16 px-6 max-w-7xl mx-auto">
-      <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
+    <section id="home" className="relative min-h-screen flex items-center pt-24 pb-20 md:pb-16 px-4 sm:px-6 max-w-7xl mx-auto w-full overflow-x-clip">
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center w-full">
         {/* Text Content */}
-        <div className="flex flex-col items-start z-10">
+        <div className="flex flex-col items-start z-10 min-w-0 order-last lg:order-first">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -111,7 +111,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.25 }}
-            className="text-4xl md:text-6xl font-extrabold text-textMain mb-4 leading-tight tracking-tight"
+            className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-textMain mb-3 sm:mb-4 leading-tight tracking-tight"
           >
             Hi, I'm <br className="hidden md:block" />
             <span className="gradient-text-animated inline-block hover:scale-105 transition-transform duration-300">
@@ -138,7 +138,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="text-textDark max-w-lg mb-8 leading-relaxed text-lg"
+            className="text-textDark max-w-lg mb-8 leading-relaxed text-base sm:text-lg"
           >
             I am an M.Sc. Software Systems student passionate about software development, problem solving, and building meaningful digital solutions.
           </motion.p>
@@ -147,11 +147,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="flex flex-wrap items-center gap-3 mt-2"
+            className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-2 w-full sm:w-auto"
           >
             <button
               onClick={() => scrollToSection('projects')}
-              className="group relative flex items-center gap-2 bg-primary hover:opacity-90 text-[#ffffff] px-6 py-3.5 rounded-xl font-medium transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+              className="group relative flex items-center justify-center gap-2 bg-primary hover:opacity-90 text-[#ffffff] px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base font-medium transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
             >
               <FolderKanban size={18} className="relative z-10" />
               <span className="relative z-10">View My Projects</span>
@@ -159,7 +159,7 @@ export default function Hero() {
 
             <button
               onClick={() => setResumeOpen(true)}
-              className="group flex items-center gap-2 glass-panel text-textMain px-5 py-3.5 rounded-xl font-medium transition-all duration-300 hover:bg-surfaceLight hover:-translate-y-0.5"
+              className="group flex items-center justify-center gap-2 glass-panel text-textMain px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base font-medium transition-all duration-300 hover:bg-surfaceLight hover:-translate-y-0.5"
             >
               <FileText size={18} className="text-primary" />
               <span>Resume / CV</span>
@@ -167,7 +167,7 @@ export default function Hero() {
 
             <button
               onClick={() => scrollToSection('contact')}
-              className="group flex items-center gap-2 glass-panel text-textMain px-5 py-3.5 rounded-xl font-medium transition-all duration-300 hover:bg-surfaceLight hover:-translate-y-0.5"
+              className="group flex items-center justify-center gap-2 glass-panel text-textMain px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl text-sm sm:text-base font-medium transition-all duration-300 hover:bg-surfaceLight hover:-translate-y-0.5"
             >
               Let's Connect
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -177,7 +177,7 @@ export default function Hero() {
               href="https://github.com/nitheeshy24msc-sys"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3.5 bg-surfaceLight border border-textMain/10 hover:border-primary/40 text-textMain rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:text-primary"
+              className="p-3 sm:p-3.5 bg-surfaceLight border border-textMain/10 hover:border-primary/40 text-textMain rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:text-primary"
               aria-label="GitHub Profile"
               title="GitHub Profile"
             >
@@ -206,21 +206,21 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="relative h-[380px] md:h-[480px] w-full flex items-center justify-center lg:justify-end z-0 hidden sm:flex"
+          className="relative h-[260px] sm:h-[360px] md:h-[460px] w-full flex items-center justify-center lg:justify-end z-0 order-first lg:order-last"
         >
-          <div className="absolute w-72 h-72 bg-primary/10 rounded-full blur-[70px]" />
+          <div className="absolute w-56 h-56 sm:w-72 sm:h-72 bg-primary/10 rounded-full blur-[70px]" />
 
           <div className="relative w-full max-w-md h-full flex items-center justify-center">
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-              className="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center"
+              className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 flex items-center justify-center"
             >
               {/* Decorative Floating Code Badge */}
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-4 -right-4 z-20 px-3 py-1.5 rounded-xl bg-surface/90 backdrop-blur-md border border-textMain/10 shadow-lg text-xs font-mono text-primary"
+                className="absolute -top-3 -right-2 sm:-top-4 sm:-right-4 z-20 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-surface/90 backdrop-blur-md border border-textMain/10 shadow-lg text-[10px] sm:text-xs font-mono text-primary"
               >
                 &lt;M.Sc. Software Systems /&gt;
               </motion.div>
@@ -228,7 +228,7 @@ export default function Hero() {
               <motion.div
                 animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                className="absolute -bottom-4 -left-4 z-20 px-3 py-1.5 rounded-xl bg-surface/90 backdrop-blur-md border border-textMain/10 shadow-lg text-xs font-medium text-textMain flex items-center gap-2"
+                className="absolute -bottom-3 -left-2 sm:-bottom-4 sm:-left-4 z-20 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-surface/90 backdrop-blur-md border border-textMain/10 shadow-lg text-[10px] sm:text-xs font-medium text-textMain flex items-center gap-2"
               >
                 <span className="w-2 h-2 rounded-full bg-secondary" />
                 Kongu Engineering College

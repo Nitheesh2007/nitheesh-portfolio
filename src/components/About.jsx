@@ -56,7 +56,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-24 relative px-6">
+    <section id="about" className="py-16 md:py-24 relative px-4 sm:px-6 overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -109,13 +109,13 @@ export default function About() {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="space-y-6 text-textMuted text-lg leading-relaxed relative"
+            className="space-y-6 text-textMuted text-base sm:text-lg leading-relaxed relative min-w-0"
           >
             <p className="relative z-10">
               I am Nitheesh Y, a Student Developer currently pursuing M.Sc. Software Systems at Kongu Engineering College. I am passionate about software development, modern technologies, and building practical digital solutions.

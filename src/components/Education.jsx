@@ -5,7 +5,7 @@ import * as LucideIcons from 'lucide-react';
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 relative px-6">
+    <section id="education" className="py-16 md:py-24 relative px-4 sm:px-6 overflow-x-clip">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -18,18 +18,18 @@ export default function Education() {
           <div className="w-20 h-1 bg-primary rounded-full mx-auto"></div>
         </motion.div>
 
-        <div className="relative border-l border-white/10 ml-4 md:ml-8 space-y-12">
+        <div className="relative border-l border-white/10 ml-3 sm:ml-4 md:ml-8 space-y-10 md:space-y-12">
           {education.map((edu, index) => {
             const IconComponent = LucideIcons[edu.icon];
             
             return (
               <motion.div
                 key={edu.id}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="relative pl-8 md:pl-12"
+                className="relative pl-6 sm:pl-8 md:pl-12"
               >
                 {/* Timeline Dot */}
                 <div className="absolute -left-3 md:-left-4 top-1.5 w-6 h-6 md:w-8 md:h-8 rounded-full bg-surface border-2 border-primary flex items-center justify-center">

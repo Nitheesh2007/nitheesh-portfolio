@@ -101,7 +101,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative px-6">
+    <section id="contact" className="py-16 md:py-24 relative px-4 sm:px-6 overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -119,10 +119,10 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-12">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Contact Info Cards */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            <div className="glass-card p-6 flex items-center gap-4 group hover:bg-surfaceLight/80 hover:border-primary/30 transition-all duration-300">
+          <div className="lg:col-span-2 flex flex-col gap-4 min-w-0">
+            <div className="glass-card p-5 sm:p-6 flex items-center gap-4 group hover:bg-surfaceLight/80 hover:border-primary/30 transition-all duration-300">
               <a
                 href={`mailto:${emailAddress}`}
                 className="p-3 bg-primary/10 rounded-xl text-primary group-hover:bg-primary group-hover:text-[#ffffff] transition-all duration-300 shrink-0"
@@ -130,7 +130,7 @@ export default function Contact() {
               >
                 <Mail size={24} />
               </a>
-              <div className="flex-1 overflow-hidden">
+              <div className="flex-1 min-w-0 overflow-hidden">
                 <p className="text-sm font-semibold text-textDark mb-1">Email</p>
                 <a href={`mailto:${emailAddress}`} className="text-textMain hover:text-primary transition-colors truncate block">
                   {emailAddress}
@@ -191,14 +191,14 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <motion.form
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.6, delay: 0.2 }}
               onSubmit={handleSubmit}
-              className="glass-card p-8 space-y-6"
+              className="glass-card p-5 sm:p-8 space-y-6"
             >
               {/* Quick Template Pills */}
               <div>

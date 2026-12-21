@@ -6,7 +6,7 @@ import { Sparkles, Users } from 'lucide-react';
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="py-24 relative px-6 bg-surface/30">
+    <section id="achievements" className="py-16 md:py-24 relative px-4 sm:px-6 bg-surface/30 overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
