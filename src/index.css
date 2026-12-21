@@ -32,8 +32,17 @@
   }
 
   body {
-    @apply bg-background text-textMain antialiased overflow-x-hidden;
+    @apply bg-background text-textMain antialiased overflow-x-hidden transition-colors duration-300;
     cursor: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" height="32" width="32"><text y="24" font-size="24">✨</text></svg>') 16 16, auto;
+  }
+
+  body.no-custom-cursor {
+    cursor: auto;
+  }
+
+  body.no-custom-cursor a,
+  body.no-custom-cursor button {
+    cursor: pointer;
   }
 
   ::-webkit-scrollbar {
@@ -66,13 +75,49 @@
   .gradient-text-animated {
     @apply text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-[gradient-x_8s_ease_infinite];
   }
-  .text-glow {
-    /* Removed for professional look */
-  }
   .neon-border {
     @apply border border-textMain/10;
   }
   .glow-on-hover:hover {
     @apply shadow-md;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-textMain/15 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-textMain/30;
+  }
+}
+
+/* Print Styles for Resume Modal */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  #printable-resume {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
   }
 }
