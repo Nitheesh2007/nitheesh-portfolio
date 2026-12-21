@@ -121,7 +121,7 @@ export default function Skills() {
             No skills match "{searchQuery}".
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredSkills.map((skill, index) => {
               const IconComponent = LucideIcons[skill.icon] || LucideIcons.Code2;
               const isSelected = selectedSkill?.name === skill.name;

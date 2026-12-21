@@ -11,7 +11,6 @@ import {
   Layers3,
   Trophy,
   Mail,
-  Terminal,
   FileText,
   Palette,
   Sun,
@@ -31,7 +30,6 @@ export default function CommandPalette() {
     scrollToSection,
     toggleThemeMode,
     themeMode,
-    setTerminalOpen,
     setResumeOpen,
     setThemeStudioOpen,
     setSelectedProject,
@@ -52,15 +50,6 @@ export default function CommandPalette() {
 
   const items = useMemo(() => {
     const actions = [
-      {
-        id: 'action-terminal',
-        group: 'Quick Tools',
-        title: 'Open Interactive Terminal',
-        subtitle: 'Run CLI commands (whoami, skills, projects, neofetch)',
-        shortcut: '`',
-        icon: Terminal,
-        run: () => setTerminalOpen(true),
-      },
       {
         id: 'action-resume',
         group: 'Quick Tools',
@@ -137,7 +126,7 @@ export default function CommandPalette() {
     }));
 
     return [...actions, ...sections, ...projectItems];
-  }, [themeMode, toggleThemeMode, setTerminalOpen, setResumeOpen, setThemeStudioOpen, copyToClipboard, scrollToSection, setSelectedProject]);
+  }, [themeMode, toggleThemeMode, setResumeOpen, setThemeStudioOpen, copyToClipboard, scrollToSection, setSelectedProject]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

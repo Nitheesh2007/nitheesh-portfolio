@@ -57,7 +57,6 @@ export function PortfolioProvider({ children }) {
   });
 
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [terminalOpen, setTerminalOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [themeStudioOpen, setThemeStudioOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -130,22 +129,15 @@ export function PortfolioProvider({ children }) {
         return;
       }
 
-      if (!isInput && e.key === '/' && !commandPaletteOpen && !terminalOpen && !resumeOpen) {
+      if (!isInput && e.key === '/' && !commandPaletteOpen && !resumeOpen) {
         e.preventDefault();
         setCommandPaletteOpen(true);
-        return;
-      }
-
-      if (!isInput && e.key === '`' && !commandPaletteOpen && !resumeOpen) {
-        e.preventDefault();
-        setTerminalOpen((prev) => !prev);
         return;
       }
 
       if (e.key === 'Escape') {
         if (commandPaletteOpen) setCommandPaletteOpen(false);
         else if (themeStudioOpen) setThemeStudioOpen(false);
-        else if (terminalOpen) setTerminalOpen(false);
         else if (resumeOpen) setResumeOpen(false);
         else if (selectedProject) setSelectedProject(null);
       }
@@ -153,7 +145,7 @@ export function PortfolioProvider({ children }) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [commandPaletteOpen, terminalOpen, resumeOpen, themeStudioOpen, selectedProject]);
+  }, [commandPaletteOpen, resumeOpen, themeStudioOpen, selectedProject]);
 
   const toggleThemeMode = useCallback(() => {
     setThemeMode((prev) => {
@@ -194,8 +186,6 @@ export function PortfolioProvider({ children }) {
         setCustomCursor,
         commandPaletteOpen,
         setCommandPaletteOpen,
-        terminalOpen,
-        setTerminalOpen,
         resumeOpen,
         setResumeOpen,
         themeStudioOpen,

@@ -14,7 +14,6 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import CommandPalette from './components/CommandPalette';
-import TerminalModal from './components/TerminalModal';
 import ResumeModal from './components/ResumeModal';
 import ThemeStudioModal from './components/ThemeStudioModal';
 import SectionRail from './components/SectionRail';
@@ -192,7 +191,6 @@ function PortfolioShell() {
         )}
       </AnimatePresence>
       <CommandPalette />
-      <TerminalModal />
       <ResumeModal />
       <ThemeStudioModal />
       <SectionRail />

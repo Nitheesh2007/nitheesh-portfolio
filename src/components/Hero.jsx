@@ -6,7 +6,6 @@ import {
   Sparkles,
   ChevronDown,
   FileText,
-  Terminal,
   Clock,
   Search,
 } from 'lucide-react';
@@ -23,7 +22,6 @@ export default function Hero() {
   const {
     scrollToSection,
     setResumeOpen,
-    setTerminalOpen,
     setCommandPaletteOpen,
     customCursor,
   } = usePortfolio();
@@ -101,10 +99,6 @@ export default function Hero() {
               <Sparkles size={14} />
               Student Developer
             </span>
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-xs font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Open to Collaborations
-            </span>
             {istTime && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surfaceLight/80 border border-textMain/10 text-textMuted text-xs font-medium">
                 <Clock size={12} className="text-primary" />
@@ -179,15 +173,6 @@ export default function Hero() {
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <button
-              onClick={() => setTerminalOpen(true)}
-              className="p-3.5 bg-surfaceLight border border-textMain/10 hover:border-primary/40 text-textMain rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:text-primary"
-              aria-label="Open Interactive Terminal"
-              title="Open Interactive Terminal (`)"
-            >
-              <Terminal size={19} />
-            </button>
-
             <a
               href="https://github.com/nitheeshy24msc-sys"
               target="_blank"
@@ -253,9 +238,9 @@ export default function Hero() {
               <div className="relative w-full h-full rounded-2xl p-2 glass-panel border border-textMain/10 shadow-lg z-10 overflow-hidden">
                 <div className="w-full h-full rounded-xl overflow-hidden bg-surfaceLight relative">
                   <img
-                    src="/imagenitheesh.png"
+                    src="/imagenitheesh.jpg"
                     alt="Nitheesh Y - Profile"
-                    className="w-full h-full object-cover rounded-xl z-10 relative"
+                    className="w-full h-full object-cover object-top rounded-xl z-10 relative"
                     onError={(e) => {
                       e.target.classList.add('hidden');
                       if (e.target.nextElementSibling) {

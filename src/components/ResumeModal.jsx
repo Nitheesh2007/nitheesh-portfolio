@@ -5,7 +5,7 @@ import { usePortfolio } from '../context/PortfolioContext';
 import { education } from '../data/education';
 import { projects, miniProjects } from '../data/projects';
 import { achievements } from '../data/achievements';
-import { otherSkills, projectStackSkills } from '../data/skills';
+import { allSkills } from '../data/skills';
 
 export default function ResumeModal() {
   const { resumeOpen, setResumeOpen, copyToClipboard } = usePortfolio();
@@ -24,8 +24,7 @@ export default function ResumeModal() {
       ...education.map((e) => `- ${e.degree}, ${e.institution} (${e.location}) [${e.period}]`),
       '',
       'SKILLS',
-      `Core: ${otherSkills.map((s) => s.name).join(', ')}`,
-      `Stack: ${projectStackSkills.map((s) => s.name).join(', ')}`,
+      allSkills.map((s) => s.name).join(', '),
       '',
       'PROJECTS',
       ...projects.map((p) => `- ${p.title}: ${p.description}`),
@@ -143,28 +142,15 @@ export default function ResumeModal() {
               {/* Skills */}
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2 mb-3">
-                  <Code2 size={16} /> Technical Skills
+                  <Code2 size={16} /> Skills
                 </h3>
-                <div className="grid sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3.5 rounded-xl bg-surfaceLight/50 border border-textMain/5">
-                    <div className="font-semibold text-textMain mb-2">Core Languages & Foundations</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {otherSkills.map((s) => (
-                        <span key={s.name} className="px-2 py-0.5 rounded bg-surface border border-textMain/10 text-textMuted">
-                          {s.name}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-surfaceLight/50 border border-textMain/5">
-                    <div className="font-semibold text-textMain mb-2">Frameworks, Cloud & AI Stack</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {projectStackSkills.map((s) => (
-                        <span key={s.name} className="px-2 py-0.5 rounded bg-surface border border-textMain/10 text-textMuted">
-                          {s.name}
-                        </span>
-                      ))}
-                    </div>
+                <div className="p-3.5 rounded-xl bg-surfaceLight/50 border border-textMain/5 text-xs">
+                  <div className="flex flex-wrap gap-1.5">
+                    {allSkills.map((s) => (
+                      <span key={s.name} className="px-2.5 py-1 rounded bg-surface border border-textMain/10 text-textMuted">
+                        {s.name}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>

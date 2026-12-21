@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Terminal, Search, FileText, Palette } from 'lucide-react';
+import { Search, FileText, Palette } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 const SECTIONS = [
@@ -17,7 +17,6 @@ export default function SectionRail() {
   const {
     scrollToSection,
     setCommandPaletteOpen,
-    setTerminalOpen,
     setResumeOpen,
     setThemeStudioOpen,
   } = usePortfolio();
@@ -88,15 +87,6 @@ export default function SectionRail() {
         </button>
 
         <div className="w-px h-4 bg-textMain/10" />
-
-        <button
-          onClick={() => setTerminalOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-textMuted hover:text-textMain hover:bg-surfaceLight transition-colors"
-          title="Interactive Terminal (`)"
-        >
-          <Terminal size={14} className="text-secondary" />
-          <span className="hidden sm:inline">Terminal</span>
-        </button>
 
         <button
           onClick={() => setResumeOpen(true)}

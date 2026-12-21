@@ -7,7 +7,7 @@ import { Sparkles, Users } from 'lucide-react';
 export default function Achievements() {
   return (
     <section id="achievements" className="py-24 relative px-6 bg-surface/30">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -20,11 +20,11 @@ export default function Achievements() {
           </h2>
           <div className="w-20 h-1 bg-primary rounded-full mx-auto mb-4" />
           <p className="text-textMuted text-sm max-w-xl">
-            Recognition from technical competitions and paper presentations.
+            Recognition from technical competitions, paper presentations, and community milestones.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* SVG Definitions for Gradients */}
           <svg width="0" height="0" className="absolute">
             <defs>
@@ -38,13 +38,19 @@ export default function Achievements() {
                 <stop offset="50%" stopColor="#3B82F6" />
                 <stop offset="100%" stopColor="#1D4ED8" />
               </linearGradient>
+              <linearGradient id="trophy-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#6EE7B7" />
+                <stop offset="50%" stopColor="#10B981" />
+                <stop offset="100%" stopColor="#047857" />
+              </linearGradient>
             </defs>
           </svg>
 
           {achievements.map((achievement, index) => {
+            const IconComponent = LucideIcons[achievement.icon] || LucideIcons.Trophy;
             const isHighlight = achievement.highlight;
-            const gradId = `trophy-grad-${index % 2}`;
-            const glowColors = ['rgba(245,158,11,0.4)', 'rgba(59,130,246,0.4)'];
+            const gradId = `trophy-grad-${index % 3}`;
+            const glowColors = ['rgba(245,158,11,0.4)', 'rgba(59,130,246,0.4)', 'rgba(16,185,129,0.4)'];
 
             return (
               <motion.div
@@ -69,7 +75,7 @@ export default function Achievements() {
                 <div className="relative mb-6 mt-1">
                   <div
                     className="absolute inset-0 rounded-full blur-xl scale-150 transition-all duration-500 group-hover:opacity-70 opacity-40"
-                    style={{ backgroundColor: glowColors[index % 2].replace('0.4', '0.2') }}
+                    style={{ backgroundColor: glowColors[index % 3].replace('0.4', '0.2') }}
                   />
                   <motion.div
                     animate={{ rotateY: 360, y: [0, -8, 0] }}
@@ -79,13 +85,13 @@ export default function Achievements() {
                     }}
                     className="relative z-10 drop-shadow-xl"
                   >
-                    <LucideIcons.Trophy
+                    <IconComponent
                       size={56}
                       stroke={`url(#${gradId})`}
                       strokeWidth={1.5}
                       fill={`url(#${gradId})`}
                       fillOpacity={0.2}
-                      style={{ filter: `drop-shadow(0 0 12px ${glowColors[index % 2]})` }}
+                      style={{ filter: `drop-shadow(0 0 12px ${glowColors[index % 3]})` }}
                       className="group-hover:scale-110 transition-transform duration-300"
                     />
                   </motion.div>

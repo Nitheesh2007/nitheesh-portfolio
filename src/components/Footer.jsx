@@ -1,9 +1,9 @@
 import React from 'react';
-import { ArrowUp, Terminal, FileText, Palette, Search } from 'lucide-react';
+import { ArrowUp, FileText, Palette, Search } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Footer() {
-  const { setTerminalOpen, setResumeOpen, setThemeStudioOpen, setCommandPaletteOpen } = usePortfolio();
+  const { setResumeOpen, setThemeStudioOpen, setCommandPaletteOpen } = usePortfolio();
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -31,12 +31,6 @@ export default function Footer() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surfaceLight/60 border border-textMain/10 text-textMuted hover:text-primary transition-colors"
           >
             <Search size={13} /> Ctrl+K
-          </button>
-          <button
-            onClick={() => setTerminalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surfaceLight/60 border border-textMain/10 text-textMuted hover:text-primary transition-colors"
-          >
-            <Terminal size={13} /> Terminal
           </button>
           <button
             onClick={() => setResumeOpen(true)}

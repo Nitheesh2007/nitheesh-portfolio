@@ -25,9 +25,9 @@ export default function About() {
       action: () => scrollToSection('projects'),
     },
     {
-      label: 'Competition Wins',
+      label: 'Achievements',
       value: `${achievements.length}`,
-      detail: '1st & 3rd Prizes',
+      detail: '2 Prizes • 1 World Record',
       icon: Trophy,
       action: () => scrollToSection('achievements'),
     },

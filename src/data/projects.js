@@ -33,6 +33,22 @@ export const projects = [
       members: ['Nishwanth V', 'Monisha S', 'Sastika P']
     },
     icon: 'Boxes'
+  },
+  {
+    id: 'ai-cctv-monitoring',
+    title: 'AI-Based CCTV Monitoring System',
+    category: 'Main Project',
+    description: 'An intelligent surveillance system designed to monitor CCTV footage, detect suspicious activities, and identify potential security threats using AI-powered real-time video analysis.',
+    technologies: ['Python', 'AI/ML', 'Computer Vision', 'OpenCV', 'Web Technologies'],
+    icon: 'Cctv'
+  },
+  {
+    id: 'ai-travel-planner',
+    title: 'AI-Based Travel Planner',
+    category: 'Main Project',
+    description: 'An intelligent travel planning system designed to recommend destinations, generate personalized travel itineraries, and suggest routes, accommodations, and activities based on user preferences and budget.',
+    technologies: ['Python', 'AI/ML', 'Web Technologies', 'APIs', 'Database Management'],
+    icon: 'Plane'
   }
 ];
 

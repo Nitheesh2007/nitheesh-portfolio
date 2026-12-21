@@ -161,8 +161,6 @@ export default function ThemeStudioModal() {
                 <div className="grid grid-cols-2 gap-y-1.5 text-xs text-textMuted">
                   <span>Command Palette</span>
                   <span className="text-right font-mono text-textMain">Ctrl+K / /</span>
-                  <span>Developer Terminal</span>
-                  <span className="text-right font-mono text-textMain">` (Backtick)</span>
                   <span>Close Modals</span>
                   <span className="text-right font-mono text-textMain">Esc</span>
                 </div>

@@ -12,7 +12,6 @@ import {
   Menu,
   X,
   Search,
-  Terminal,
   FileText,
   Palette,
   Sun,
@@ -36,7 +35,6 @@ export default function Navbar() {
     themeMode,
     toggleThemeMode,
     setCommandPaletteOpen,
-    setTerminalOpen,
     setResumeOpen,
     setThemeStudioOpen,
     scrollToSection,
@@ -131,14 +129,6 @@ export default function Navbar() {
               <Search size={18} />
             </button>
             <button
-              onClick={() => setTerminalOpen(true)}
-              className="p-2 rounded-full text-textMuted hover:text-textMain hover:bg-surface/60 transition-all"
-              aria-label="Open Terminal"
-              title="Interactive Terminal (`)"
-            >
-              <Terminal size={18} />
-            </button>
-            <button
               onClick={() => setResumeOpen(true)}
               className="p-2 rounded-full text-textMuted hover:text-textMain hover:bg-surface/60 transition-all"
               aria-label="View Resume"
@@ -222,16 +212,7 @@ export default function Navbar() {
               );
             })}
 
-            <div className="grid grid-cols-3 gap-2 pt-3 border-t border-textMain/10 mt-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setTerminalOpen(true);
-                }}
-                className="flex flex-col items-center gap-1 p-3 rounded-xl bg-surfaceLight/40 text-xs font-medium text-textMain"
-              >
-                <Terminal size={18} className="text-primary" /> Terminal
-              </button>
+            <div className="grid grid-cols-2 gap-2 pt-3 border-t border-textMain/10 mt-2">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
