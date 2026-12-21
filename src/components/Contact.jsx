@@ -71,7 +71,6 @@ export default function Contact() {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = 'Invalid email format';
     }
-    if (!formData.subject.trim()) newErrors.subject = 'Subject is required';
     if (!formData.message.trim()) newErrors.message = 'Message is required';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -80,11 +79,16 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      const subject = encodeURIComponent(formData.subject);
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`
-      );
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=${subject}&body=${body}`;
+      const params = new URLSearchParams({
+        view: 'cm',
+        fs: '1',
+        to: emailAddress,
+        body: formData.message.trim(),
+      });
+      if (formData.subject.trim()) {
+        params.set('su', formData.subject.trim());
+      }
+      const gmailUrl = `https://mail.google.com/mail/?${params.toString()}`;
 
       const newWindow = window.open(gmailUrl, '_blank');
       if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
@@ -94,16 +98,6 @@ export default function Contact() {
         setFormData({ name: '', email: '', subject: '', message: '' });
       }
     }
-  };
-
-  const handleMailto = () => {
-    if (!validate()) return;
-    const subject = encodeURIComponent(formData.subject);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-    );
-    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-    addToast('Opening default mail client...', 'info');
   };
 
   return (
@@ -323,22 +317,13 @@ export default function Contact() {
                 {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
               </div>
 
-              <div className="grid sm:grid-cols-3 gap-3">
-                <button
-                  type="submit"
-                  className="sm:col-span-2 group flex justify-center items-center gap-2 bg-primary hover:opacity-90 text-[#ffffff] px-6 py-3.5 rounded-xl font-semibold transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
-                >
-                  Send via Gmail
-                  <Send size={18} className="group-hover:translate-x-1 transition-transform" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleMailto}
-                  className="flex justify-center items-center gap-2 bg-surfaceLight hover:bg-surface border border-textMain/10 text-textMain px-4 py-3.5 rounded-xl font-medium text-sm transition-all"
-                >
-                  <Mail size={16} className="text-primary" /> Mail App
-                </button>
-              </div>
+              <button
+                type="submit"
+                className="w-full group flex justify-center items-center gap-2 bg-primary hover:opacity-90 text-[#ffffff] px-6 py-3.5 rounded-xl font-semibold transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+              >
+                Send via Gmail
+                <Send size={18} className="group-hover:translate-x-1 transition-transform" />
+              </button>
             </motion.form>
           </div>
         </div>

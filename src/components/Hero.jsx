@@ -240,7 +240,7 @@ export default function Hero() {
                   <img
                     src="/imagenitheesh.jpg"
                     alt="Nitheesh Y - Profile"
-                    className="w-full h-full object-cover object-top rounded-xl z-10 relative"
+                    className="w-full h-full object-cover object-center rounded-xl z-10 relative"
                     onError={(e) => {
                       e.target.classList.add('hidden');
                       if (e.target.nextElementSibling) {
