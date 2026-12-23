@@ -43,7 +43,6 @@ export default function ResumeModal() {
     const element = resumeRef.current;
     if (!element) throw new Error('Resume container not ready');
 
-    // Ensure profile image is loaded before capture
     const images = Array.from(element.querySelectorAll('img'));
     await Promise.all(
       images.map((img) => {
@@ -65,9 +64,8 @@ export default function ResumeModal() {
       onclone: (clonedDoc) => {
         const clonedResume = clonedDoc.getElementById('printable-resume');
         if (clonedResume) {
-          clonedResume.style.width = '820px';
-          clonedResume.style.maxWidth = '820px';
-          clonedResume.style.padding = '36px';
+          clonedResume.style.width = '900px';
+          clonedResume.style.maxWidth = '900px';
           clonedResume.style.borderRadius = '0px';
           clonedResume.style.boxShadow = 'none';
           clonedResume.style.backgroundColor = '#ffffff';
@@ -82,8 +80,14 @@ export default function ResumeModal() {
         const clonedGrid = clonedDoc.getElementById('resume-body-grid');
         if (clonedGrid) {
           clonedGrid.style.display = 'grid';
-          clonedGrid.style.gridTemplateColumns = '1fr 2fr';
-          clonedGrid.style.gap = '28px';
+          clonedGrid.style.gridTemplateColumns = '34% 1fr';
+          clonedGrid.style.gap = '20px';
+        }
+        const clonedMiniGrid = clonedDoc.getElementById('resume-mini-grid');
+        if (clonedMiniGrid) {
+          clonedMiniGrid.style.display = 'grid';
+          clonedMiniGrid.style.gridTemplateColumns = '1fr 1fr';
+          clonedMiniGrid.style.gap = '8px';
         }
       },
     });
@@ -101,7 +105,7 @@ export default function ResumeModal() {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      addToast('Resume downloaded as PNG image!', 'success');
+      addToast('One-page resume downloaded as PNG image!', 'success');
     } catch {
       addToast('Failed to export resume image. Please try Print / Save PDF.', 'error');
     } finally {
@@ -125,29 +129,20 @@ export default function ResumeModal() {
 
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 8;
-      const contentWidth = pageWidth - margin * 2;
-      const imgHeight = (canvas.height * contentWidth) / canvas.width;
+      const margin = 5;
+      const availWidth = pageWidth - margin * 2;
+      const availHeight = pageHeight - margin * 2;
 
-      // Fit cleanly onto one A4 page if within reasonable aspect ratio, else paginate
-      if (imgHeight <= pageHeight - margin * 2) {
-        pdf.addImage(imgData, 'PNG', margin, margin, contentWidth, imgHeight);
-      } else {
-        let heightLeft = imgHeight;
-        let position = margin;
-        pdf.addImage(imgData, 'PNG', margin, position, contentWidth, imgHeight);
-        heightLeft -= pageHeight - margin * 2;
+      // Scale proportionally so the entire resume always fits cleanly on ONE A4 page
+      const ratio = Math.min(availWidth / canvas.width, availHeight / canvas.height);
+      const renderWidth = canvas.width * ratio;
+      const renderHeight = canvas.height * ratio;
+      const offsetX = (pageWidth - renderWidth) / 2;
+      const offsetY = margin;
 
-        while (heightLeft > 2) {
-          position = margin - (imgHeight - heightLeft);
-          pdf.addPage();
-          pdf.addImage(imgData, 'PNG', margin, position, contentWidth, imgHeight);
-          heightLeft -= pageHeight - margin * 2;
-        }
-      }
-
+      pdf.addImage(imgData, 'PNG', offsetX, offsetY, renderWidth, renderHeight);
       pdf.save('Nitheesh_Y_Resume.pdf');
-      addToast('Resume downloaded as PDF!', 'success');
+      addToast('One-page resume downloaded as PDF!', 'success');
     } catch {
       addToast('Failed to export PDF. Please try Print instead.', 'error');
     } finally {
@@ -158,7 +153,7 @@ export default function ResumeModal() {
   const handleCopyPlainText = () => {
     const text = [
       'NITHEESH Y — Student Developer | M.Sc. Software Systems',
-      'Location: Erode, Tamil Nadu, India',
+      'Kongu Engineering College, Perundurai, Erode, Tamil Nadu, India',
       'Email: nitheeshyuvaraj0@gmail.com | GitHub: github.com/nitheeshy24msc-sys | LinkedIn: linkedin.com/in/nitheesh-msc',
       '',
       'PROFILE SUMMARY',
@@ -204,9 +199,11 @@ export default function ResumeModal() {
             {/* Top Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-textMain/10 bg-surfaceLight/60 no-print">
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-textMain">Professional Resume / CV</h2>
+                <h2 className="text-base sm:text-lg font-bold text-textMain">
+                  Executive One-Page Resume
+                </h2>
                 <p className="text-[11px] sm:text-xs text-textDark">
-                  Download as PDF or Image, print, or copy text
+                  Single-page A4 layout • Export as PDF or PNG Image
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -265,24 +262,21 @@ export default function ResumeModal() {
             </div>
 
             {/* Scrollable Preview Viewport */}
-            <div className="flex-1 overflow-y-auto p-3 sm:p-6 md:p-8 bg-slate-200/60 dark:bg-slate-950/70 custom-scrollbar">
-              {/* Executive A4 White Paper Sheet */}
+            <div className="flex-1 overflow-y-auto p-3 sm:p-6 bg-slate-200/70 dark:bg-slate-950/80 custom-scrollbar">
+              {/* Executive One-Page A4 Paper Sheet */}
               <div
                 id="printable-resume"
                 ref={resumeRef}
-                className="mx-auto w-full max-w-[820px] bg-[#ffffff] text-[#0f172a] rounded-xl shadow-xl border border-slate-200 overflow-hidden"
+                className="mx-auto w-full max-w-[900px] bg-[#ffffff] text-[#0f172a] rounded-xl shadow-2xl border border-[#cbd5e1] overflow-hidden"
               >
-                {/* Top Accent Strip */}
-                <div className="h-2 w-full bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#0891b2]" />
-
-                <div className="p-5 sm:p-8 md:p-9 space-y-6">
-                  {/* Executive Header with Photo */}
+                {/* Premium Dark Executive Banner */}
+                <div className="bg-gradient-to-r from-[#0f172a] via-[#172554] to-[#1e3a8a] text-[#ffffff] px-5 sm:px-7 py-5">
                   <div
                     id="resume-header-row"
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-5 border-b-2 border-[#e2e8f0]"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
-                    <div className="flex items-center gap-4 sm:gap-5">
-                      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#2563eb]/25 shadow-sm shrink-0 bg-[#f1f5f9]">
+                    <div className="flex items-center gap-4">
+                      <div className="w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] rounded-xl overflow-hidden border-2 border-[#60a5fa]/60 shadow-lg shrink-0 bg-[#1e293b]">
                         <img
                           src="/imagenitheesh.jpg"
                           alt="Nitheesh Y"
@@ -291,39 +285,39 @@ export default function ResumeModal() {
                         />
                       </div>
                       <div>
-                        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a]">
+                        <div className="inline-block px-2 py-0.5 rounded bg-[#3b82f6]/25 border border-[#60a5fa]/40 text-[#bfdbfe] text-[9px] font-bold uppercase tracking-widest mb-1">
+                          Student Developer
+                        </div>
+                        <h1 className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-[#ffffff] leading-none">
                           NITHEESH Y
                         </h1>
-                        <p className="text-sm sm:text-base font-semibold text-[#1d4ed8] mt-0.5">
-                          Student Developer &bull; M.Sc. Software Systems
-                        </p>
-                        <p className="text-xs text-[#475569] mt-1">
-                          Kongu Engineering College, Perundurai, Erode
+                        <p className="text-xs sm:text-[13px] font-medium text-[#93c5fd] mt-1">
+                          M.Sc. Software Systems &bull; Kongu Engineering College
                         </p>
                       </div>
                     </div>
 
-                    <div className="space-y-1.5 text-[11px] sm:text-xs text-[#334155] shrink-0 sm:text-right">
+                    <div className="grid grid-cols-1 gap-1 text-[10.5px] text-[#e2e8f0] shrink-0 sm:text-right">
                       <div className="flex items-center sm:justify-end gap-1.5">
-                        <MapPin size={13} className="text-[#2563eb] shrink-0" />
+                        <MapPin size={11} className="text-[#60a5fa] shrink-0" />
                         <span>Erode, Tamil Nadu, India</span>
                       </div>
                       <div className="flex items-center sm:justify-end gap-1.5">
-                        <Mail size={13} className="text-[#2563eb] shrink-0" />
+                        <Mail size={11} className="text-[#60a5fa] shrink-0" />
                         <span>nitheeshyuvaraj0@gmail.com</span>
                       </div>
                       <div className="flex items-center sm:justify-end gap-1.5">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          width="13"
-                          height="13"
+                          width="11"
+                          height="11"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          className="text-[#2563eb] shrink-0"
+                          className="text-[#60a5fa] shrink-0"
                         >
                           <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
                           <path d="M9 18c-4.51 2-5-2-7-2" />
@@ -333,15 +327,15 @@ export default function ResumeModal() {
                       <div className="flex items-center sm:justify-end gap-1.5">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          width="13"
-                          height="13"
+                          width="11"
+                          height="11"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          className="text-[#2563eb] shrink-0"
+                          className="text-[#60a5fa] shrink-0"
                         >
                           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                           <rect width="4" height="12" x="2" y="9" />
@@ -351,34 +345,39 @@ export default function ResumeModal() {
                       </div>
                     </div>
                   </div>
+                </div>
 
+                {/* Gradient Accent Divider */}
+                <div className="h-1 w-full bg-gradient-to-r from-[#3b82f6] via-[#06b6d4] to-[#8b5cf6]" />
+
+                <div className="p-5 sm:p-6 space-y-4">
                   {/* Profile Summary */}
-                  <div className="bg-[#f8fafc] border-l-4 border-[#2563eb] px-4 py-3 rounded-r-lg">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] mb-1">
-                      Profile Summary
-                    </div>
-                    <p className="text-xs leading-relaxed text-[#334155]">
-                      M.Sc. Software Systems student at Kongu Engineering College passionate about software development, problem solving, and building practical digital solutions across web technologies, artificial intelligence, application development, and database systems.
+                  <div className="bg-[#f8fafc] border border-[#e2e8f0] border-l-4 border-l-[#2563eb] px-3.5 py-2.5 rounded-r-lg">
+                    <p className="text-[11px] leading-[1.45] text-[#334155]">
+                      <span className="font-bold text-[#0f172a]">Profile: </span>
+                      M.Sc. Software Systems student at Kongu Engineering College passionate about software development, problem solving, and building practical digital solutions across web technologies, artificial intelligence, application development, and database technologies.
                     </p>
                   </div>
 
-                  {/* Two-Column Resume Body */}
-                  <div id="resume-body-grid" className="grid md:grid-cols-12 gap-6 md:gap-7">
-                    {/* Left Column */}
-                    <div className="md:col-span-4 space-y-6">
+                  {/* Compact Two-Column Body */}
+                  <div id="resume-body-grid" className="grid md:grid-cols-12 gap-5">
+                    {/* Left Sidebar */}
+                    <div className="md:col-span-4 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl p-3.5 space-y-4">
                       {/* Education */}
                       <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1.5 mb-3 border-b border-[#e2e8f0]">
-                          <GraduationCap size={14} className="text-[#2563eb]" /> Education
+                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1 mb-2 border-b border-[#cbd5e1]">
+                          <GraduationCap size={13} className="text-[#2563eb]" /> Education
                         </h3>
-                        <div className="space-y-3">
+                        <div className="space-y-2">
                           {education.map((edu) => (
-                            <div key={edu.id} className="space-y-0.5">
-                              <div className="font-bold text-[#0f172a] text-xs">{edu.degree}</div>
-                              <div className="text-[11px] font-medium text-[#334155]">
+                            <div key={edu.id} className="pb-1.5 border-b border-[#e2e8f0] last:border-none last:pb-0">
+                              <div className="font-bold text-[#0f172a] text-[11px] leading-tight">
+                                {edu.degree}
+                              </div>
+                              <div className="text-[10px] font-medium text-[#334155] leading-snug mt-0.5">
                                 {edu.institution}
                               </div>
-                              <div className="text-[11px] text-[#64748b] flex items-center justify-between gap-2">
+                              <div className="text-[9.5px] text-[#64748b] flex items-center justify-between gap-1 mt-0.5">
                                 <span>{edu.location}</span>
                                 <span className="font-semibold text-[#1d4ed8] shrink-0">
                                   {edu.period}
@@ -389,16 +388,16 @@ export default function ResumeModal() {
                         </div>
                       </div>
 
-                      {/* Core Skills */}
+                      {/* Skills */}
                       <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1.5 mb-3 border-b border-[#e2e8f0]">
-                          <Code2 size={14} className="text-[#2563eb]" /> Skills
+                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1 mb-2 border-b border-[#cbd5e1]">
+                          <Code2 size={13} className="text-[#2563eb]" /> Core Skills
                         </h3>
-                        <div className="flex flex-wrap gap-1.5">
+                        <div className="flex flex-wrap gap-1">
                           {allSkills.map((s) => (
                             <span
                               key={s.name}
-                              className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#eff6ff] border border-[#bfdbfe] text-[#1e3a8a]"
+                              className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#eff6ff] border border-[#bfdbfe] text-[#1e3a8a]"
                             >
                               {s.name}
                             </span>
@@ -406,14 +405,14 @@ export default function ResumeModal() {
                         </div>
                       </div>
 
-                      {/* Areas of Interest */}
+                      {/* Focus Areas */}
                       <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1.5 mb-3 border-b border-[#e2e8f0]">
-                          <Compass size={14} className="text-[#2563eb]" /> Focus Areas
+                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1 mb-2 border-b border-[#cbd5e1]">
+                          <Compass size={13} className="text-[#2563eb]" /> Focus Areas
                         </h3>
-                        <ul className="space-y-1.5 text-[11px] text-[#334155]">
+                        <ul className="space-y-1 text-[10px] text-[#334155]">
                           {AREAS_OF_INTEREST.map((area) => (
-                            <li key={area} className="flex items-center gap-2">
+                            <li key={area} className="flex items-center gap-1.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] shrink-0" />
                               <span>{area}</span>
                             </li>
@@ -423,24 +422,34 @@ export default function ResumeModal() {
 
                       {/* Achievements */}
                       <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1.5 mb-3 border-b border-[#e2e8f0]">
-                          <Award size={14} className="text-[#2563eb]" /> Achievements
+                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1 mb-2 border-b border-[#cbd5e1]">
+                          <Award size={13} className="text-[#2563eb]" /> Achievements
                         </h3>
-                        <div className="space-y-2.5">
+                        <div className="space-y-2">
                           {achievements.map((a) => (
                             <div
                               key={a.id}
-                              className="p-2.5 rounded-lg bg-[#f8fafc] border border-[#e2e8f0]"
+                              className="p-2 rounded-lg bg-[#ffffff] border border-[#e2e8f0]"
                             >
-                              <div className="font-bold text-[#0f172a] text-[11px] leading-snug">
+                              <div className="font-bold text-[#0f172a] text-[10.5px] leading-tight">
                                 {a.title}
                               </div>
-                              <div className="text-[10px] font-medium text-[#1d4ed8] mt-0.5">
+                              <div className="text-[9.5px] font-semibold text-[#1d4ed8] mt-0.5">
                                 {a.event}
                               </div>
+                              {a.competition && (
+                                <div className="text-[9px] text-[#475569] leading-tight mt-0.5">
+                                  {a.competition}
+                                </div>
+                              )}
                               {a.organization && (
-                                <div className="text-[10px] text-[#64748b] mt-0.5 leading-snug">
+                                <div className="text-[9px] text-[#64748b] leading-tight mt-0.5">
                                   {a.organization}
+                                </div>
+                              )}
+                              {a.teamMembers && (
+                                <div className="text-[9px] text-[#475569] leading-tight mt-0.5">
+                                  <span className="font-semibold">Team:</span> {a.teamMembers.join(', ')}
                                 </div>
                               )}
                             </div>
@@ -449,86 +458,87 @@ export default function ResumeModal() {
                       </div>
                     </div>
 
-                    {/* Right Column */}
-                    <div className="md:col-span-8 space-y-6">
-                      {/* Key Projects */}
+                    {/* Right Main Content */}
+                    <div className="md:col-span-8 space-y-4">
+                      {/* Featured Projects */}
                       <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1.5 mb-3 border-b border-[#e2e8f0]">
-                          <FolderKanban size={14} className="text-[#2563eb]" /> Key Projects
+                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1 mb-2.5 border-b border-[#cbd5e1]">
+                          <FolderKanban size={13} className="text-[#2563eb]" /> Featured Projects
                         </h3>
-                        <div className="space-y-3.5">
+                        <div className="space-y-2.5">
                           {projects.map((p) => (
                             <div
                               key={p.id}
-                              className="pb-3 border-b border-[#f1f5f9] last:border-none last:pb-0"
+                              className="pb-2 border-b border-[#f1f5f9] last:border-none last:pb-0"
                             >
                               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                                <h4 className="font-bold text-[#0f172a] text-xs sm:text-[13px]">
+                                <h4 className="font-bold text-[#0f172a] text-[12px] leading-tight">
                                   {p.title}
                                 </h4>
-                                <span className="text-[10px] font-semibold uppercase tracking-wide text-[#1d4ed8]">
-                                  {p.event || p.category}
+                                <span className="text-[9.5px] font-semibold uppercase tracking-wide text-[#1d4ed8]">
+                                  {p.event ? `${p.event}${p.organization ? ` • ${p.organization}` : ''}` : p.category}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-[#475569] leading-relaxed mt-1">
+                              <p className="text-[10.5px] text-[#475569] leading-[1.38] mt-0.5">
                                 {p.description}
                               </p>
-                              {(p.technologies?.length > 0 || p.team?.leader || p.mentor) && (
-                                <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
-                                  {p.technologies?.map((tech) => (
-                                    <span
-                                      key={tech}
-                                      className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#f1f5f9] text-[#334155] border border-[#e2e8f0]"
-                                    >
-                                      {tech}
-                                    </span>
-                                  ))}
-                                  {p.team?.leader && (
-                                    <span className="text-[10px] text-[#64748b]">
-                                      &bull; Team Leader: {p.team.leader}
-                                    </span>
-                                  )}
-                                  {p.mentor && (
-                                    <span className="text-[10px] text-[#64748b]">
-                                      &bull; Mentor: {p.mentor}
-                                    </span>
-                                  )}
-                                </div>
-                              )}
+                              <div className="flex flex-wrap items-center gap-1 mt-1">
+                                {p.technologies?.map((tech) => (
+                                  <span
+                                    key={tech}
+                                    className="px-1.5 py-0.5 rounded text-[9px] font-medium bg-[#f1f5f9] text-[#334155] border border-[#e2e8f0]"
+                                  >
+                                    {tech}
+                                  </span>
+                                ))}
+                                {p.team && (
+                                  <span className="text-[9.5px] text-[#64748b] ml-0.5">
+                                    &bull; Team:{' '}
+                                    {p.team.leader ? `${p.team.leader} (Lead), ` : ''}
+                                    {p.team.members?.join(', ')}
+                                  </span>
+                                )}
+                                {p.mentor && (
+                                  <span className="text-[9.5px] text-[#64748b] ml-0.5">
+                                    &bull; Mentor: {p.mentor}
+                                  </span>
+                                )}
+                              </div>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      {/* Academic Mini Projects */}
+                      {/* Academic Mini Projects (Compact 2x2 Grid) */}
                       <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1.5 mb-3 border-b border-[#e2e8f0]">
-                          <Layers3 size={14} className="text-[#2563eb]" /> Academic Mini Projects
+                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5 pb-1 mb-2 border-b border-[#cbd5e1]">
+                          <Layers3 size={13} className="text-[#2563eb]" /> Academic Mini Projects
                         </h3>
-                        <div className="space-y-2.5">
+                        <div id="resume-mini-grid" className="grid sm:grid-cols-2 gap-2">
                           {miniProjects.map((mp) => (
                             <div
                               key={mp.id}
-                              className="p-2.5 rounded-lg bg-[#f8fafc] border border-[#e2e8f0]"
+                              className="p-2.5 rounded-lg bg-[#f8fafc] border border-[#e2e8f0] flex flex-col justify-between"
                             >
-                              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                                <span className="font-semibold text-[#0f172a] text-[11px] sm:text-xs">
-                                  {mp.title}
-                                </span>
-                                <span className="text-[10px] font-medium text-[#2563eb]">
+                              <div>
+                                <div className="text-[9px] font-semibold uppercase tracking-wider text-[#2563eb]">
                                   {mp.category}
-                                </span>
+                                </div>
+                                <div className="font-bold text-[#0f172a] text-[10.5px] leading-snug mt-0.5">
+                                  {mp.title}
+                                </div>
+                                {mp.description && (
+                                  <p className="text-[9.5px] text-[#475569] leading-[1.35] mt-1">
+                                    {mp.description}
+                                  </p>
+                                )}
                               </div>
-                              {mp.description && (
-                                <p className="text-[11px] text-[#475569] leading-relaxed mt-1">
-                                  {mp.description}
-                                </p>
-                              )}
-                              {mp.mentor && (
-                                <p className="text-[10px] text-[#64748b] mt-1">
-                                  Mentor: {mp.mentor}
-                                </p>
-                              )}
+                              <div className="mt-1.5 pt-1 border-t border-[#e2e8f0] space-y-0.5 text-[9px] text-[#64748b]">
+                                {mp.mentor && <div>Mentor: {mp.mentor}</div>}
+                                {mp.team?.members?.length > 0 && (
+                                  <div>Team: {mp.team.members.join(', ')}</div>
+                                )}
+                              </div>
                             </div>
                           ))}
                         </div>
